@@ -1,0 +1,34 @@
+# gates.yml — the benchmark-content gates, run here because the content lives here (one21tools
+# ADR 0102). The scripts stay in one21tools (one home), so this checks one21tools out and this
+# repo into its benchmarks/, the layout every cited path assumes. one21tools' own CI runs
+# check-relocated-paths too, catching the other direction: a code move that strands a cite here.
+name: gates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: one21labs/one21tools
+          # check-relocated-paths' ever-existed filter is `git log --all` (ADR 0089): a shallow
+          # clone reads every path as never-existed and the gate goes silently green.
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          path: benchmarks
+
+      - name: "check-workflow — workflow syntax + model: on every agent() call"
+        run: node scripts/check-workflow.mjs benchmarks
+
+      - name: "check-relocated-paths — frozen dirs' backticked paths still resolve (ADR 0089)"
+        run: node scripts/check-relocated-paths.mjs

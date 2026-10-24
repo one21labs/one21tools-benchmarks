@@ -1,5 +1,17 @@
 # benchmarks/
 
+The measurement records for [one21labs/one21tools](https://github.com/one21labs/one21tools),
+moved out of the plugin repo so plugin installs don't download them (one21tools ADR 0102).
+History up to the move is preserved (`git subtree split`). Every path cited here, and every
+`REPO = HERE.parents[1]` in a harness, is relative to a one21tools checkout — so use this repo
+cloned at `one21tools/benchmarks/`:
+
+    git clone https://github.com/one21labs/one21tools && cd one21tools
+    git clone https://github.com/one21labs/one21tools-benchmarks benchmarks
+
+ADR numbers below refer to `one21tools/docs/decisions/`. New runs land here as new dated dirs,
+committed and PR'd to this repo.
+
 Dated dirs are append-only measurement records — never edit or "retrofit" one (ADR 0041; a
 re-run either REPRODUCES the committed harness as-is or is a NEW measurement in a new dated dir).
 
