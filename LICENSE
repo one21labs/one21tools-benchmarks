@@ -1,0 +1,30 @@
+Dual License — one21labs/one21tools-benchmarks
+==============================================
+
+This repository contains both empirical measurement data/documentation and
+supporting code/scripts. They are licensed separately:
+
+1. Data, Measurement Records, and Documentation — CC BY 4.0
+   All datasets, benchmark records, prompts, rubrics, grading logs, markdown
+   reports, CSV/JSON/JSONL/TSV data files, and documentation in this repository
+   are licensed under the Creative Commons Attribution 4.0 International
+   License (CC BY 4.0).
+   See LICENSE-DATA and https://creativecommons.org/licenses/by/4.0/legalcode
+
+2. Code and Scripts — MIT License
+   All source code, harness scripts, exporters, and CI workflows (*.py, *.js,
+   *.sh, .github/*) in this repository are licensed under the MIT License.
+   See LICENSE-CODE.
+
+3. AI-Generated Outputs Disclaimer
+   Raw model outputs and LLM judge rationales included in this archive
+   (e.g., under outputs/, graded/, and dataset/judgments.jsonl) are
+   AI-generated text provided as-is for empirical research, verification, and
+   audit purposes. Their copyright status is unsettled, and downstream use
+   (such as training competing models) may be subject to the respective model
+   providers' terms of service.
+
+4. Third-Party Materials
+   Third-party skills evaluated in 2026-07-17-thirdparty-writing-plans/ are not
+   redistributed here; see 2026-07-17-thirdparty-writing-plans/treatments/fetch.sh
+   and provenance.json for their pinned upstream sources and licenses.

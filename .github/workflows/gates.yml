@@ -1,7 +1,4 @@
-# gates.yml — the benchmark-content gates, run here because the content lives here (one21tools
-# ADR 0102). The scripts stay in one21tools (one home), so this checks one21tools out and this
-# repo into its benchmarks/, the layout every cited path assumes. one21tools' own CI runs
-# check-relocated-paths too, catching the other direction: a code move that strands a cite here.
+# gates.yml — self-contained validation for the benchmark archive and dataset export.
 name: gates
 
 on:
@@ -13,22 +10,62 @@ permissions:
   contents: read
 
 jobs:
-  gates:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          repository: one21labs/one21tools
-          # check-relocated-paths' ever-existed filter is `git log --all` (ADR 0089): a shallow
-          # clone reads every path as never-existed and the gate goes silently green.
-          fetch-depth: 0
+          python-version: "3.11"
 
-      - uses: actions/checkout@v4
-        with:
-          path: benchmarks
+      - name: Verify normalized dataset export is up to date
+        run: python3 scripts/export_dataset.py --check
 
-      - name: "check-workflow — workflow syntax + model: on every agent() call"
-        run: node scripts/check-workflow.mjs benchmarks
+      - name: Validate JSON/JSONL integrity in dataset/ and metadata files
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
 
-      - name: "check-relocated-paths — frozen dirs' backticked paths still resolve (ADR 0089)"
-        run: node scripts/check-relocated-paths.mjs
+          root = Path(".")
+          for p in sorted(root.glob("2026-*/metadata.json")):
+              json.loads(p.read_text(encoding="utf-8"))
+
+          judgments = root / "dataset" / "judgments.jsonl"
+          count = 0
+          for i, line in enumerate(judgments.read_text(encoding="utf-8").splitlines(), 1):
+              if line.strip():
+                  json.loads(line)
+                  count += 1
+          assert count > 0, "dataset/judgments.jsonl is empty"
+          print(f"OK: metadata.json files and {count} judgment rows are valid JSON.")
+          PY
+
+      - name: Check third-party treatments are not redistributed verbatim
+        run: |
+          bash -n 2026-07-17-thirdparty-writing-plans/treatments/fetch.sh
+          if ls 2026-07-17-thirdparty-writing-plans/treatments/*.SKILL.md >/dev/null 2>&1; then
+            echo "ERROR: Third-party .SKILL.md files must not be committed; use fetch.sh." >&2
+            exit 1
+          fi
+
+      - name: Check new files for leaked local paths
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          pat = re.compile(r"(/Users/[A-Za-z0-9._-]+|/home/(?!USER\b)[A-Za-z0-9._-]+)")
+          targets = [Path("README.md")] + sorted(Path("scripts").rglob("*")) + sorted(Path("dataset").rglob("*"))
+          bad = []
+          for p in targets:
+              if p.is_file():
+                  for i, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                      if pat.search(line):
+                          bad.append(f"{p}:{i}: {line[:120]}")
+          if bad:
+              print("ERROR: Local home path found in public files:", *bad, sep="\n", file=sys.stderr)
+              sys.exit(1)
+          print("OK: No leaked local paths in README.md, scripts/, or dataset/.")
+          PY
