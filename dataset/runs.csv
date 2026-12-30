@@ -1,0 +1,35 @@
+run_id,date,topic,title,has_readme,has_raw_outputs,n_judgments,judges,cross_judge_present,provisional,result_files
+2026-07-07-toolkit-grid,2026-07-07,baseline-grid,,False,False,0,,False,False,results.md
+2026-07-08-claude-md-template-ablation,2026-07-08,claude-md-ablation,CLAUDE.md-template ablation harness,True,False,0,,False,False,results.jsonl
+2026-07-08-claude-md-template-ablation-hermetic,2026-07-08,claude-md-ablation,"Hermetic ablation: CLAUDE.md-template ""Feedback = PDCA trigger"" section",True,True,0,,False,False,results_iter1.jsonl;results_iter2.jsonl;results_iter3.jsonl
+2026-07-08-ep-loophole-oos-retest,2026-07-08,skill-ablation-ep,,False,False,0,,False,False,results.jsonl
+2026-07-08-grading-bias-audit,2026-07-08,judge-bias-audit,,False,False,0,,False,False,results.jsonl
+2026-07-08-skills-hermetic,2026-07-08,skill-vs-bare-battery,Skills hermetic benefit-benchmark — 2026-07-08,True,True,144,claude-sonnet,False,False,results.jsonl
+2026-07-09-bs-iter2-remeasure,2026-07-09,skill-ablation-bs,2026-07-09 building-skills iteration 2 — VERDICT: NO MERGE (recorded null),True,True,54,claude-sonnet,False,False,results.jsonl
+2026-07-09-claude-md-sections,2026-07-09,claude-md-ablation,CLAUDE.md sections ablation (hermetic),True,True,180,claude-sonnet,False,False,results.jsonl
+2026-07-09-description-ablation,2026-07-09,trigger-description-ablation,2026-07-09 description ablation (issue #30),True,False,0,,False,False,results.jsonl
+2026-07-09-ep-remeasure-hermetic,2026-07-09,skill-ablation-ep,"2026-07-09 EP re-measure — VERDICT: MERGE (weak-confidence, cost prong strong)",True,True,54,claude-sonnet,False,False,results.jsonl
+2026-07-09-three-skills-remeasure,2026-07-09,skill-remeasure,2026-07-09 three-skills re-measure — VERDICT: MERGE x3 (all weak-confidence),True,True,162,claude-sonnet,False,False,results.jsonl
+2026-07-10-description-ablation,2026-07-10,trigger-description-ablation,"2026-07-10 description ablation — VERDICT: KEEP trims for code-standards (-67 chars), building-skills (-129), engineering-principles (-118); NULL for optimizing-context (keep current)",True,False,0,,False,False,results.jsonl
+2026-07-10-ep-loophole-oos-hermetic,2026-07-10,skill-ablation-ep,EP loophole out-of-sample hermetic retest — prep (2026-07-10),True,True,18,claude-sonnet,False,False,results.jsonl
+2026-07-10-routing-escalation,2026-07-10,model-routing,Routing-escalation benchmark — 2026-07-10 (issue #109),True,False,0,,False,False,results.jsonl
+2026-07-10-tiered-execution,2026-07-10,model-tiering,Tiered-execution benchmark — 2026-07-10 (issue #41),True,True,96,claude-sonnet,False,False,results.jsonl
+2026-07-10-tiered-execution-fullgrid,2026-07-10,model-tiering,Tiered-agent execution benchmark — 2026-07-10 (issue #41),True,True,72,claude-sonnet,False,False,results.jsonl
+2026-07-12-pdca-decide-outcome,2026-07-12,multi-agent-decision-panel,"/decide three-arm outcome benchmark — 2026-07-12 (issue #172, Instrument 2; ADR 0052)",True,True,72,claude-sonnet,False,False,results.json
+2026-07-12-pdca-plumbing-pilot,2026-07-12,plumbing-pilot,"ADR 0052 plumbing pilot — 2026-07-12 (issue #172, gates both instruments)",True,True,0,,False,False,
+2026-07-12-pdca-retrospect-recall,2026-07-12,retrospect-recall,"Retrospect seeded-defect recall — 2026-07-12 (issue #172, Instrument 1; ADR 0052)",True,True,48,claude-sonnet,False,False,results.json
+2026-07-13-pdca-decide-armd,2026-07-13,multi-agent-decision-panel,"/decide arm-D outcome benchmark — 2026-07-13 (issue #180; ADR 0057 routing, ADR 0024 loop)",True,True,72,claude-sonnet,True,False,results.json
+2026-07-13-pdca-retrospect-recall-v2,2026-07-13,retrospect-recall,"Retrospect seeded-defect recall v2 — 2026-07-13 (issue #177; successor to ../2026-07-12-pdca-retrospect-recall/, frozen)",True,True,84,claude-sonnet;grok-4.5,True,False,results.json
+2026-07-14-pdca-decide-poker,2026-07-14,multi-agent-decision-panel,/decide poker-round benchmark — 2026-07-14 (issue #185; ADR 0061 operationalization),True,True,72,claude-sonnet,True,False,results.json
+2026-07-14-pdca-dod-phase0,2026-07-14,dod-check,DoD record check — does it predict rubric quality at all? Phase-0 kill test (issue #186; ADR 0061),True,False,0,,False,False,results.json
+2026-07-15-pdca-retrospect-friction-phase0,2026-07-15,retrospect-recall,Retrospect friction-channel Phase-0 — 2026-07-15 (issue #189; pre-registration = ADR 0068),True,False,0,,False,False,final.json
+2026-07-17-ceremony-cuts-outcome,2026-07-17,ceremony-cuts,Did the ceremony cuts work? — observational outcome measurement (2026-07-17),True,False,0,,False,False,results.jsonl
+2026-07-17-code-standards-remeasure,2026-07-17,skill-ablation-cs,"2026-07-17 code-standards re-measure (#214) — L1: ADOPT v2; L2: KEEP (strong, judge-robust)",True,True,60,claude-sonnet;grok-4.5,True,False,results.jsonl
+2026-07-17-crossjudge-regrade,2026-07-17,cross-judge-audit,2026-07-17 cross-judge re-grade of the July 8-10 house-skill battery (#224 Stage 1),True,False,414,grok-4.5,True,False,results.jsonl
+2026-07-17-thirdparty-writing-plans,2026-07-17,thirdparty-skills,"Third-party planning skills under /bench — writing-plans + CEK plan-task (2026-07-17, issue #193 item 2)",True,True,72,claude-sonnet;grok-4.5,True,False,results.jsonl
+2026-07-18-bs-iter3-remeasure,2026-07-18,skill-ablation-bs,2026-07-18 building-skills iteration 3 — VERDICT: NO MERGE (recorded; draft reverted),True,True,72,claude-sonnet;grok-4.5,True,False,results.jsonl
+2026-07-18-ep-partition,2026-07-18,skill-content-partition,ep-partition — the OPERATIONAL partition carries the skill's effect (2026-07-18),True,True,144,claude-sonnet;grok-4.5,True,False,results.jsonl
+2026-07-18-ep-slim-remeasure,2026-07-18,skill-ablation-ep,ep-slim-remeasure — VERDICT: SHIP (slim retains the effect under both judges) (2026-07-18),True,True,108,claude-sonnet;grok-4.5,True,False,results.jsonl
+2026-10-12-g8-shortfall,2026-10-12,eval-provenance-split,2026-10-12 G<8 shortfall batch — VERDICTS PROVISIONAL (FRAME-UNCHECKED),True,True,172,claude-opus-5-5,False,True,results-claude-opus-5-5.json
+2026-10-12-skill-vs-bare-two-models,2026-10-12,skill-vs-bare-two-models,"2026-10-12 skill vs bare, Claude Opus 5.5 and Claude Sonnet 5.5 — VERDICTS PROVISIONAL (FRAME-UNCHECKED)",True,True,308,claude-opus-5-5,False,True,results-claude-opus-5-5.json
+2026-10-18-ep-one-meaning,2026-10-18,ste100-rewrite,2026-10-18 engineering-principles: STE100 / one-word-one-meaning rewrite — VERDICT: DO NOT ADOPT,True,True,0,,False,False,

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark archive or dataset in your research, please cite it as below."
+title: "one21tools-benchmarks: Empirical Ablations of Claude Code Skills, CLAUDE.md Rules, and Multi-Agent Panels"
+type: dataset
+authors:
+  - name: "one21labs"
+repository-code: "https://github.com/one21labs/one21tools-benchmarks"
+url: "https://github.com/one21labs/one21tools-benchmarks"
+date-released: "2026-10-24"
+license: CC-BY-4.0
+keywords:
+  - llm-evaluation
+  - claude-code
+  - agent-skills
+  - ablation-study
+  - prompt-engineering
+  - llm-as-a-judge
+  - cross-family-judging
+abstract: >-
+  Frozen raw transcripts, blinded cross-family LLM judge evaluations,
+  adversarial prosecutor passes, and normalized CSV/JSONL datasets from 34
+  controlled ablation experiments on Claude Code skills, CLAUDE.md sections,
+  skill trigger descriptions, and multi-agent decision panels (July–October 2026).
